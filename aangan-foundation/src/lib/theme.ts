@@ -1,0 +1,11 @@
+export const wrap = 'mx-auto w-full max-w-[1328px] px-5 sm:px-9 lg:px-14'
+export const action = 'magnetic inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-bold transition-[background-color,color,box-shadow,transform,translate] duration-300 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0'
+export const solid = `${action} bg-lime text-deep hover:bg-[#f3faa9] hover:shadow-lift`
+export const dark = `${action} bg-forest text-white hover:bg-deep hover:shadow-lift`
+export const outline = `${action} border border-forest text-forest hover:bg-forest hover:text-white`
+export const panel = 'rounded-[1.6rem] border border-line bg-white p-6 shadow-soft sm:p-8'
+export const card = 'tilt group flex flex-col overflow-hidden rounded-[1.6rem] border border-line bg-white shadow-soft transition-[transform,box-shadow,border-color,translate] duration-300 ease-out hover:border-forest/45 hover:shadow-lift focus-within:border-forest/45 focus-within:shadow-lift motion-safe:hover:-translate-y-1.5'
+export const zoom = 'motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-within:scale-105'
+export const readLink = 'group/link inline-flex min-h-11 items-center gap-2 self-start text-sm font-bold text-forest underline-offset-4 hover:underline [&>svg]:motion-safe:transition-transform motion-safe:hover:[&>svg]:translate-x-1 motion-safe:focus-visible:[&>svg]:translate-x-1'
+export const heading = 'font-display text-4xl font-semibold tracking-[-.035em] sm:text-[46px] sm:leading-[1.12]'
+export const field = 'mt-1.5 min-h-12 w-full rounded-xl border border-[#859587] bg-white px-3 py-2 text-base text-ink transition-[background-color,border-color] hover:border-forest focus:bg-[#fafcf6]'

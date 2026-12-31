@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Manrope', sans-serif;
+  --color-cream: #f4f5e9;
+  --color-ink: #192f25;
+  --color-forest: #143e2e;
+  --color-deep: #0e3024;
+  --color-lime: #daf777;
+  --color-night: #0b1711;
+  --color-mist: #bdcabb;
+  --color-muted: #4a5e52;
+  --color-line: #dbe1d4;
+  --shadow-soft: 0 7px 28px -16px #143e2e38;
+  --shadow-lift: 0 22px 40px -23px #143e2e70;
+  --animate-rise: rise 640ms cubic-bezier(.2,.75,.25,1) both;
+  --animate-menu-in: menu-in 240ms cubic-bezier(.2,.75,.25,1) both;
+  --animate-search-expand: search-expand 300ms cubic-bezier(.18,.8,.24,1);
+  --animate-squash: squash 330ms cubic-bezier(.22,.8,.3,1) both;
+}
+
+@keyframes search-expand {
+  from { opacity: 0; clip-path: inset(0 0 0 75% round 22px); transform: translateY(-8px) scale(.96); }
+  to { opacity: 1; clip-path: inset(-14px -14px -30px -14px round 22px); transform: none; }
+}
+
+@keyframes squash {
+  0% { scale: 1; }
+  34% { scale: 1.045 .84; }
+  68% { scale: .985 1.075; }
+  100% { scale: 1; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-6px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@utility reveal-in-view {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    @media (width >= 48rem) { scroll-padding-top: 136px; }
+  }
+
+  body { @apply bg-cream text-ink; }
+  button:not(:disabled), summary { cursor: pointer; }
+  dialog::backdrop { background: #0a241cbb; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.faq-plus { transition: transform .3s ease, background-color .3s ease, color .3s ease; }
+details[open] > summary .faq-plus { transform: rotate(45deg); }
+
+.scroll-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { display: block; position: fixed; inset: 0 0 auto; height: 3px; z-index: 50; background: var(--color-lime); transform-origin: left; animation: grow linear both; animation-timeline: scroll(); }
+}
+@keyframes grow { from { transform: scaleX(0); } }
+
+.skeleton { background: linear-gradient(100deg, #dbe6ce 30%, #f4f5e9 50%, #dbe6ce 70%) 0 0 / 250% 100%; color: transparent; animation: shimmer 1.2s linear infinite; }
+.handoff { animation: handoff .5s ease-out; }
+.progress-fill, .hold-fill { position: absolute; inset: 0; background: #ffffff33; transform-origin: left; }
+.progress-fill { animation: grow 1.4s ease-in-out both; }
+.hold-fill { transform: scaleX(0); transition: transform .2s; }
+.hold-fill.is-holding { transform: scaleX(1); transition: transform 1.2s linear; }
+.liquid { animation: rise-liquid 1.4s ease-out both, wave 1.4s linear infinite; }
+@keyframes shimmer { to { background-position: -250% 0; } }
+@keyframes handoff { from { opacity: .3; } }
+@keyframes rise-liquid { from { translate: 0 20px; } }
+@keyframes wave { to { transform: translateX(12px); } }
